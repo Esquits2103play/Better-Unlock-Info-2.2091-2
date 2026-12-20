@@ -9,7 +9,7 @@ endif()
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(GEODE_BUNDLE_PDB)
 
-project(BetterUnlockInfo VERSION 1.0.0)
+project(BetterUnlockInfo VERSION 1.3.3)
 
 # Add all source files inside src (recursively)
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)

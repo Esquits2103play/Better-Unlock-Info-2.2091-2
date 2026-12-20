@@ -300,8 +300,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
                 return;
             }
             
-            std::ifstream file(Mod::get()->getResourcesDir() / "shops.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "shops.json").unwrap();
             
             int shoptype;
             int price;
@@ -409,8 +408,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
         
         if (labelText.find("secret chest") != std::string::npos)
         {
-            std::ifstream file(Mod::get()->getResourcesDir() / "chests.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "chests.json").unwrap();
             
             for (auto list : json)
                 if (list["UnlockType"].asInt().unwrap() == static_cast<int>(parameters->m_UnlockType))
@@ -431,8 +429,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
 
         if (labelText.find("special chest") != std::string::npos)
         {
-            std::ifstream file(Mod::get()->getResourcesDir() / "special.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "special.json").unwrap();
             
             for (auto list : json)
                 if (list["UnlockType"].asInt().unwrap() == static_cast<int>(parameters->m_UnlockType))
@@ -470,8 +467,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
         //note, coins from vaults
         if (labelText.find("secret is required") != std::string::npos || labelText.find("treasure") != std::string::npos)
         {
-            std::ifstream file(Mod::get()->getResourcesDir() / "secrets.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "secrets.json").unwrap();
             
             //find clicked item in json
             for (auto list : json)
@@ -610,7 +606,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
     void getWraithCodeOnline(std::string chestId)
     {
         web::WebRequest req = web::WebRequest();
-        req.timeout(std::chrono::seconds(3));
+        req.timeout(asp::Duration::fromSecs(3));
         m_fields->listener.spawn(
             req.get("https://raw.githubusercontent.com/Rynat86/Better-Unlock-Info/refs/heads/main/resources/jsons/wraith.json"),
             [chestId] (web::WebResponse res)
@@ -651,8 +647,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
         
         AchiObj achiobj = {};
         
-        std::ifstream achifile(Mod::get()->getResourcesDir() / "achievements.json");
-        matjson::Value achi = matjson::parse(achifile).unwrap();
+        matjson::Value achi = file::readJson(Mod::get()->getResourcesDir() / "achievements.json").unwrap();
         for (auto list : achi)
             if (list["UnlockType"].asInt().unwrap() == static_cast<int>(unlockType))
                 for (auto item : list["items"])
@@ -674,8 +669,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
         }
         
         
-        std::ifstream achitypefile(Mod::get()->getResourcesDir() / "achievementsTypes.json");
-        matjson::Value achitypes = matjson::parse(achitypefile).unwrap();
+        matjson::Value achitypes = file::readJson(Mod::get()->getResourcesDir() / "achievementsTypes.json").unwrap();
         achiobj.currentValueFrom = achitypes[achiobj.achiShort]["CurrentValueFrom"].asInt().unwrap();
         achiobj.sprite = achitypes[achiobj.achiShort]["Sprite"].asString().unwrap();
         achiobj.scale = achitypes[achiobj.achiShort]["Scale"].asDouble().unwrap();
@@ -793,8 +787,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
             achiobj->scale = 0.7f;
             achiobj->sprite = "currencyOrbIcon_001.png";
             
-            std::ifstream file(Mod::get()->getResourcesDir() / "shops.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "shops.json").unwrap();
             for (auto list : json)
                 if (list["UnlockType"].asInt().unwrap() == static_cast<int>(unlockType))
                     for (auto item : list["items"])
@@ -807,8 +800,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
             achiobj->scale = 0.15f;
             achiobj->sprite = "chest_03_02_001.png";
             
-            std::ifstream file(Mod::get()->getResourcesDir() / "chests.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "chests.json").unwrap();
             for (auto list : json)
                 if (list["UnlockType"].asInt().unwrap() == static_cast<int>(unlockType))
                     for (auto item : list["chests"])
@@ -820,8 +812,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
             achiobj->scale = 0.15f;
             achiobj->sprite = "chest_02_02_001.png";
             
-            std::ifstream file(Mod::get()->getResourcesDir() / "special.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "special.json").unwrap();
             
             for (auto list : json)
                 if (list["UnlockType"].asInt().unwrap() == static_cast<int>(unlockType))
@@ -835,8 +826,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
         }
         else
         {
-            std::ifstream file(Mod::get()->getResourcesDir() / "special.json");
-            matjson::Value json = matjson::parse(file).unwrap();
+            matjson::Value json = file::readJson(Mod::get()->getResourcesDir() / "special.json").unwrap();
             std::string chestId = "";
             
             for (auto list : json)
@@ -861,8 +851,7 @@ class $modify(MyItemInfoPopup, ItemInfoPopup)
                 if (number != "10") path.append("0");
                 path.append(number);
                 
-                std::ifstream achitypefile(Mod::get()->getResourcesDir() / "achievementsTypes.json");
-                matjson::Value achitypes = matjson::parse(achitypefile).unwrap();
+                matjson::Value achitypes = file::readJson(Mod::get()->getResourcesDir() / "achievementsTypes.json").unwrap();
                 achiobj->sprite = achitypes[path]["Sprite"].asString().unwrap();
                 achiobj->scale = achitypes[path]["Scale"].asDouble().unwrap();
                 achiobj->moveY = achitypes[path]["MoveY"].asDouble().unwrap();

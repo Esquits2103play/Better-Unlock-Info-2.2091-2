@@ -1,82 +1,86 @@
 {
-    "geode":"5.0.0-beta.4",
-    "gd":
-    {
-        "win": "2.2081",
-        "android": "2.2081",
-        "mac": "2.2081",
-        "ios": "2.2081"
-    },
-    "version":"v1.3.2",
-    "id":"rynat.better_unlock_info",
-    "name":"Better Unlock Info",
-    "developer":"Rynat",
-    "description":"Shows how to unlock icons on profile and more",
-    "links":
-    {
-        "source": "https://github.com/Rynat86/Better-Unlock-Info"
-    },
-    "tags": ["enhancement", "interface", "utility"],
-    "dependencies":
-    {
-        "geode.node-ids":
-        {
-            "version": ">=1.21.0",
-            "required": true
-        }
-    },
-    "settings":
-    {
-        "jetpackToggle":
-        {
-            "name":"Show Jetpack On Profile",
-            "description":"Will put the currently used Jetpack next to the other icons on Profile Page. If disabled the Jetpack won't be able to be seen at all",
-            "type":"bool",
-            "default":true
-        },
-        "deathEffectToggle":
-        {
-            "name":"Show Death Effect On Profile",
-            "description":"Will put the currently used Death Effect next to the other icons on Profile Page",
-            "type":"bool",
-            "default":false
-        },
-        "equipToggle":
-        {
-            "name":"Hide \"Use\" Button",
-            "description":"Will hide the equip \"Use\" button in the top left corner of the icon popup",
-            "type":"bool",
-            "default":false
-        },
-        "useMyColorsToggle":
-        {
-            "name":"Hide Toggle Your Colors",
-            "description":"Will hide the toggle that switches between your colors in the top right corner of the icon popup",
-            "type":"bool",
-            "default":false
-        },
-        "progressToggle":
-        {
-            "name":"Hide Progress Bar",
-            "description":"Will hide the progress bar in the bottom right part of the icon popup and replaces it with an icon",
-            "type":"bool",
-            "default":false
-        },
-        "garageColorsToggle":
-        {
-            "name":"Use My Colors in Garage Popup",
-            "description":"Will automatically toggle the \"Use my colors\" toggle in garage",
-            "type":"bool",
-            "default":true
-        }
-    },
-    "resources":
-    {
-        "files":["resources/jsons/*.json"],
-        "sprites":["resources/sprites/_sliderBar.png"],
-        "spritesheets": 
-        {
-            "Mics":["resources/spritesheets/misc/*.png"]
-        }
-    }
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.3.3",
+	"id": "waolth.better_unlock_info",
+	"name": "Better Unlock Info",
+	"developers": [
+		"Rynat",
+		"waolth"
+	],
+	"description": "Shows how to unlock icons on profile and more",
+	"links": {
+		"source": "https://github.com/waolth/Better-Unlock-Info-2.2091"
+	},
+	"tags": [
+		"enhancement",
+		"interface",
+		"utility"
+	],
+	"dependencies": {
+		"geode.node-ids": {
+			"version": ">=1.21.0",
+			"required": true
+		}
+	},
+	"settings": {
+		"jetpackToggle": {
+			"name": "Show Jetpack On Profile",
+			"description": "Will put the currently used Jetpack next to the other icons on Profile Page. If disabled the Jetpack won't be able to be seen at all",
+			"type": "bool",
+			"default": true
+		},
+		"deathEffectToggle": {
+			"name": "Show Death Effect On Profile",
+			"description": "Will put the currently used Death Effect next to the other icons on Profile Page",
+			"type": "bool",
+			"default": false
+		},
+		"equipToggle": {
+			"name": "Hide \"Use\" Button",
+			"description": "Will hide the equip \"Use\" button in the top left corner of the icon popup",
+			"type": "bool",
+			"default": false
+		},
+		"useMyColorsToggle": {
+			"name": "Hide Toggle Your Colors",
+			"description": "Will hide the toggle that switches between your colors in the top right corner of the icon popup",
+			"type": "bool",
+			"default": false
+		},
+		"progressToggle": {
+			"name": "Hide Progress Bar",
+			"description": "Will hide the progress bar in the bottom right part of the icon popup and replaces it with an icon",
+			"type": "bool",
+			"default": false
+		},
+		"garageColorsToggle": {
+			"name": "Use My Colors in Garage Popup",
+			"description": "Will automatically toggle the \"Use my colors\" toggle in garage",
+			"type": "bool",
+			"default": true
+		}
+	},
+	"resources": {
+		"files": [
+			"resources/jsons/*.json"
+		],
+		"sprites": [
+			"resources/sprites/_sliderBar.png"
+		],
+		"spritesheets": {
+			"Mics": [
+				"resources/spritesheets/misc/*.png"
+			]
+		}
+	},
+	"issues": {
+		"info": "Report fork issues on GitHub!",
+		"url": "https://github.com/waolth/Better-Unlock-Info-2.2091/issues"
+	}
 }

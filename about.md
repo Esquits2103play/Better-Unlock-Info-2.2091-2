@@ -1,4 +1,6 @@
 # Better Unlock Info
+
+*Fork updated for Geode v6.1.0 / GD 2.2091 by **waolth**. Original mod created by **Rynat** ([Rynat86/Better-Unlock-Info](https://github.com/Rynat86/Better-Unlock-Info)).*
 A mod that provides more info to the item unlock popup and makes the icons on profile pages clickable.
 
  <cy></c>

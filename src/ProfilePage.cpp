@@ -65,20 +65,25 @@ class $modify(MyProfilePage, ProfilePage)
     
     void fixGlow(CCNode* playerMenu)
     {
-        auto simpleIcon = typeinfo_cast<SimplePlayer*>(playerMenu->getChildByID("player-icon")->getChildByID("player-icon"));
-        if (!simpleIcon->m_hasCustomGlowColor)
+        auto playerIconNode = playerMenu->getChildByID("player-icon");
+        if (!playerIconNode) return;
+        auto simpleIcon = playerIconNode->getChildByType<SimplePlayer>(0);
+        if (simpleIcon && !simpleIcon->m_hasCustomGlowColor)
             m_score->m_color3 = m_score->m_color2;
     }
     
     void replacePlayerIconNodeWithButton(std::string nodeId, CCNode* playerMenu)
     {
+        auto node = playerMenu->getChildByID(nodeId);
+        if (!node) return;
         //creates button from icon
-        auto iconPlayer = playerMenu->getChildByID(nodeId)->getChildByType<SimplePlayer>(0);
+        auto iconPlayer = node->getChildByType<SimplePlayer>(0);
+        if (!iconPlayer) return;
         auto iconButton = CCMenuItemSpriteExtra::create(iconPlayer, this, menu_selector(MyProfilePage::onIconClick));
         
         //swaps with original so its on correct place
         playerMenu->addChild(iconButton);
-        swapChildIndices(playerMenu->getChildByID(nodeId), iconButton);
+        swapChildIndices(node, iconButton);
         playerMenu->removeChildByID(nodeId);
         
         //conflict animated profiles
@@ -98,6 +103,7 @@ class $modify(MyProfilePage, ProfilePage)
     
     void addJetpack(CCNode* playerMenu)
     {
+        if (playerMenu->getChildByID("player-jetpack") != nullptr) return;
         //set up icon
         SimplePlayer* jetpackPlayer = SimplePlayer::create(0);
      	jetpackPlayer->updatePlayerFrame(m_score->m_playerJetpack, IconType::Jetpack);
@@ -123,6 +129,7 @@ class $modify(MyProfilePage, ProfilePage)
     
     void addDeathEffect(CCNode* playerMenu)
     {
+        if (playerMenu->getChildByID("player-deathEffect") != nullptr) return;
         //invalid check
         if(m_score->m_playerExplosion <= 0 || m_score->m_playerExplosion > 20) return;
         

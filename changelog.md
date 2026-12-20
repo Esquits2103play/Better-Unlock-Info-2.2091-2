@@ -1,3 +1,7 @@
+# v1.3.3
+- Updated for Geometry Dash 2.2091 and Geode v6.1.0.
+- Migrated resource JSON loading to `file::readJson` (`asp::fs::Path`) and `asp::Duration` timeouts.
+
 # 1.3.2
  - Fixed crash when opening certain gauntlet unlocks
 
